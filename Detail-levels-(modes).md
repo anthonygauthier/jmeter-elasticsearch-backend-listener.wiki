@@ -1,6 +1,6 @@
 # What is it?
 
-The plugin supports three different modes: "debug", "info", and "quiet". Here are their purpose.
+The plugin supports three different modes: "debug", "info", and "quiet". Here are their purposes.
 
 ## Debug
 Debug mode should be used, as it indicates, only when debugging your test scripts. It will send all the details of requests/response to the ElasticSearch engine allowing you to visualize and debug in real-time. It could be used as an alternative to the Results Tree.
