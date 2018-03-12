@@ -1,0 +1,1 @@
+For any suggestions/corrections to the documentation, feel free to create an issue. Regards, delirius325.
