@@ -24,3 +24,7 @@ sh "jmeter -t someTest.jmx -JBuildNumber=${env.BUILD_NUMBER}"
 ```yaml
 script: jmeter -t someTest.jmx -JBuildNumber=TRAVIS_BUILD_NUMBER
 ```
+
+## Adding graphs to your visualizer
+
+Whether you use Grafana or Kibana, you can then compare the builds by splitting the series with the BuildNumber field.
