@@ -1,24 +1,7 @@
-Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST" for "DS_YOURINDEX".
-
 ```json
 {
-  "__inputs": [
-    {
-      "name": "DS_INDEXTEST",
-      "label": "IndexTest",
-      "description": "",
-      "type": "datasource",
-      "pluginId": "elasticsearch",
-      "pluginName": "Elasticsearch"
-    }
-  ],
+  "__inputs": [],
   "__requires": [
-    {
-      "type": "datasource",
-      "id": "elasticsearch",
-      "name": "Elasticsearch",
-      "version": "5.0.0"
-    },
     {
       "type": "grafana",
       "id": "grafana",
@@ -29,12 +12,6 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "type": "panel",
       "id": "graph",
       "name": "Graph",
-      "version": "5.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "singlestat",
-      "name": "Singlestat",
       "version": "5.0.0"
     },
     {
@@ -52,7 +29,9 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
+        "limit": 100,
         "name": "Annotations & Alerts",
+        "showIn": 0,
         "type": "dashboard"
       }
     ]
@@ -61,7 +40,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
   "gnetId": null,
   "graphTooltip": 0,
   "id": null,
-  "iteration": 1521643750391,
+  "iteration": 1524850061223,
   "links": [],
   "panels": [
     {
@@ -69,15 +48,16 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_INDEXTEST}",
-      "fill": 0,
+      "datasource": "$datasource",
+      "fill": 1,
       "gridPos": {
-        "h": 7,
-        "w": 10,
+        "h": 8,
+        "w": 24,
         "x": 0,
         "y": 0
       },
       "id": 5,
+      "interval": "1s",
       "legend": {
         "avg": false,
         "current": false,
@@ -90,17 +70,24 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "lines": true,
       "linewidth": 1,
       "links": [],
-      "nullPointMode": "null",
+      "nullPointMode": "connected",
       "percentage": false,
       "pointradius": 5,
       "points": false,
       "renderer": "flot",
-      "seriesOverrides": [],
+      "seriesOverrides": [
+        {
+          "alias": "# Threads",
+          "fill": 0,
+          "yaxis": 2
+        }
+      ],
       "spaceLength": 10,
       "stack": false,
       "steppedLine": false,
       "targets": [
         {
+          "alias": "# Threads",
           "bucketAggs": [
             {
               "field": "Timestamp",
@@ -121,23 +108,51 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
               "meta": {},
               "settings": {},
               "type": "avg"
+            }
+          ],
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "A",
+          "timeField": "Timestamp"
+        },
+        {
+          "alias": "{{metric}}",
+          "bucketAggs": [
+            {
+              "field": "Timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "ResponseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
             },
             {
               "field": "ResponseTime",
               "id": "3",
               "meta": {},
               "settings": {},
-              "type": "avg"
+              "type": "max"
             }
           ],
-          "refId": "A",
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "B",
           "timeField": "Timestamp"
         }
       ],
       "thresholds": [],
       "timeFrom": null,
       "timeShift": null,
-      "title": "Number of threads VS response time over time",
+      "title": "# threads vs response time",
       "tooltip": {
         "shared": true,
         "sort": 0,
@@ -153,8 +168,8 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       },
       "yaxes": [
         {
-          "format": "short",
-          "label": "",
+          "format": "ms",
+          "label": "response time",
           "logBase": 1,
           "max": null,
           "min": null,
@@ -162,7 +177,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
         },
         {
           "format": "short",
-          "label": null,
+          "label": "# Threads",
           "logBase": 1,
           "max": null,
           "min": null,
@@ -175,31 +190,46 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_INDEXTEST}",
+      "datasource": "$datasource",
       "description": "",
       "fill": 0,
       "gridPos": {
-        "h": 7,
-        "w": 12,
-        "x": 10,
-        "y": 0
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 8
       },
       "id": 1,
+      "interval": "1s",
       "legend": {
         "alignAsTable": true,
         "avg": true,
         "current": true,
+        "hideEmpty": true,
+        "hideZero": true,
         "max": false,
         "min": false,
         "rightSide": true,
         "show": true,
+        "sort": "avg",
+        "sortDesc": true,
         "total": false,
         "values": true
       },
       "lines": true,
       "linewidth": 1,
-      "links": [],
-      "nullPointMode": "null",
+      "links": [
+        {
+          "dashUri": "db/generic-drilldown-dashboard",
+          "dashboard": "Generic Drilldown Dashboard",
+          "includeVars": true,
+          "keepTime": true,
+          "targetBlank": true,
+          "title": "Generic Drilldown Dashboard",
+          "type": "dashboard"
+        }
+      ],
+      "nullPointMode": "connected",
       "percentage": false,
       "pointradius": 5,
       "points": false,
@@ -210,6 +240,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "steppedLine": false,
       "targets": [
         {
+          "alias": "{{metric}} {{SampleLabel.keyword}}",
           "bucketAggs": [
             {
               "fake": true,
@@ -227,7 +258,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "1s",
+                "interval": "auto",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
@@ -235,6 +266,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
             }
           ],
           "dsType": "elasticsearch",
+          "hide": false,
           "metrics": [
             {
               "field": "ResponseTime",
@@ -242,9 +274,37 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
               "meta": {},
               "settings": {},
               "type": "avg"
+            },
+            {
+              "field": "ResponseTime",
+              "hide": true,
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "field": "ResponseTime",
+              "hide": true,
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "min"
+            },
+            {
+              "field": "ResponseTime",
+              "hide": true,
+              "id": "6",
+              "meta": {},
+              "settings": {
+                "percents": [
+                  "90"
+                ]
+              },
+              "type": "percentiles"
             }
           ],
-          "query": "",
+          "query": "SampleLabel.keyword:$filters",
           "refId": "A",
           "timeField": "Timestamp"
         }
@@ -252,7 +312,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "thresholds": [],
       "timeFrom": null,
       "timeShift": null,
-      "title": "Response time over time",
+      "title": "Response time",
       "tooltip": {
         "shared": true,
         "sort": 0,
@@ -269,8 +329,8 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       },
       "yaxes": [
         {
-          "format": "short",
-          "label": null,
+          "format": "ms",
+          "label": "response time",
           "logBase": 1,
           "max": null,
           "min": null,
@@ -287,67 +347,71 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       ]
     },
     {
-      "cacheTimeout": null,
-      "colorBackground": false,
-      "colorValue": false,
-      "colors": [
-        "#299c46",
-        "rgba(237, 129, 40, 0.89)",
-        "#d44a3a"
-      ],
-      "datasource": "${DS_INDEXTEST}",
-      "decimals": null,
-      "format": "none",
-      "gauge": {
-        "maxValue": 100,
-        "minValue": 0,
-        "show": false,
-        "thresholdLabels": false,
-        "thresholdMarkers": true
-      },
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "$datasource",
+      "fill": 0,
       "gridPos": {
-        "h": 7,
-        "w": 2,
-        "x": 22,
-        "y": 0
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
       },
-      "id": 6,
-      "interval": null,
-      "links": [],
-      "mappingType": 1,
-      "mappingTypes": [
+      "id": 3,
+      "interval": "1s",
+      "legend": {
+        "alignAsTable": true,
+        "avg": true,
+        "current": true,
+        "hideEmpty": true,
+        "hideZero": true,
+        "max": false,
+        "min": false,
+        "rightSide": true,
+        "show": true,
+        "sort": "avg",
+        "sortDesc": false,
+        "total": false,
+        "values": true
+      },
+      "lines": true,
+      "linewidth": 1,
+      "links": [
         {
-          "name": "value to text",
-          "value": 1
+          "dashUri": "db/errors-generics",
+          "dashboard": "Errors Generics",
+          "includeVars": true,
+          "keepTime": true,
+          "targetBlank": true,
+          "title": "Errors Generics",
+          "type": "dashboard"
+        }
+      ],
+      "nullPointMode": "connected",
+      "percentage": false,
+      "pointradius": 5,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "Global Throughput",
+          "color": "#7eb26d",
+          "fill": 1
         },
         {
-          "name": "range to text",
-          "value": 2
+          "alias": "# Global Error",
+          "color": "#bf1b00",
+          "fill": 1
         }
       ],
-      "maxDataPoints": 100,
-      "nullPointMode": "connected",
-      "nullText": null,
-      "postfix": "",
-      "postfixFontSize": "50%",
-      "prefix": "",
-      "prefixFontSize": "50%",
-      "rangeMaps": [
-        {
-          "from": "null",
-          "text": "N/A",
-          "to": "null"
-        }
-      ],
-      "sparkline": {
-        "fillColor": "rgba(31, 118, 189, 0.18)",
-        "full": false,
-        "lineColor": "rgb(31, 120, 193)",
-        "show": false
-      },
-      "tableColumn": "ThreadName.keyword",
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
       "targets": [
         {
+          "alias": "Global Throughput",
           "bucketAggs": [
             {
               "field": "Timestamp",
@@ -363,182 +427,17 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
           "dsType": "elasticsearch",
           "metrics": [
             {
-              "field": "AllThreads",
-              "id": "1",
-              "meta": {},
-              "pipelineAgg": "select metric",
-              "settings": {},
-              "type": "max"
-            }
-          ],
-          "refId": "A",
-          "timeField": "Timestamp"
-        }
-      ],
-      "thresholds": "",
-      "title": "Number of active threads",
-      "type": "singlestat",
-      "valueFontSize": "80%",
-      "valueMaps": [
-        {
-          "op": "=",
-          "text": "N/A",
-          "value": "null"
-        }
-      ],
-      "valueName": "avg"
-    },
-    {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "${DS_INDEXTEST}",
-      "fill": 0,
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 7
-      },
-      "id": 3,
-      "legend": {
-        "alignAsTable": true,
-        "avg": true,
-        "current": true,
-        "max": false,
-        "min": false,
-        "rightSide": true,
-        "show": true,
-        "total": false,
-        "values": true
-      },
-      "lines": true,
-      "linewidth": 1,
-      "links": [],
-      "nullPointMode": "null",
-      "percentage": false,
-      "pointradius": 5,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
-      "targets": [
-        {
-          "bucketAggs": [
-            {
-              "fake": true,
-              "field": "SampleLabel.keyword",
-              "id": "3",
-              "settings": {
-                "min_doc_count": 1,
-                "order": "desc",
-                "orderBy": "_term",
-                "size": "10"
-              },
-              "type": "terms"
-            },
-            {
-              "field": "Timestamp",
-              "id": "2",
-              "settings": {
-                "interval": "1s",
-                "min_doc_count": 0,
-                "trimEdges": 0
-              },
-              "type": "date_histogram"
-            }
-          ],
-          "dsType": "elasticsearch",
-          "metrics": [
-            {
               "field": "select field",
               "id": "1",
               "type": "count"
             }
           ],
-          "query": "",
+          "query": "SampleLabel.keyword:$filters",
           "refId": "A",
           "timeField": "Timestamp"
-        }
-      ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Hits per second over time",
-      "tooltip": {
-        "shared": true,
-        "sort": 0,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
         },
         {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
-        }
-      ]
-    },
-    {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "${DS_INDEXTEST}",
-      "fill": 0,
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 7
-      },
-      "id": 4,
-      "legend": {
-        "alignAsTable": true,
-        "avg": true,
-        "current": true,
-        "max": false,
-        "min": false,
-        "rightSide": true,
-        "show": true,
-        "total": false,
-        "values": true
-      },
-      "lines": true,
-      "linewidth": 1,
-      "links": [],
-      "nullPointMode": "null",
-      "percentage": false,
-      "pointradius": 5,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
-      "targets": [
-        {
+          "alias": "Throughput {{SampleLabel.keyword}}",
           "bucketAggs": [
             {
               "fake": true,
@@ -556,9 +455,9 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "1s",
+                "interval": "auto",
                 "min_doc_count": 0,
-                "trimEdges": null
+                "trimEdges": 0
               },
               "type": "date_histogram"
             }
@@ -566,140 +465,96 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
           "dsType": "elasticsearch",
           "metrics": [
             {
-              "field": "ResponseTime",
+              "field": "select field",
               "id": "1",
-              "meta": {},
-              "settings": {
-                "percents": [
-                  "90"
-                ]
-              },
-              "type": "percentiles"
+              "type": "count"
             }
           ],
-          "query": "",
-          "refId": "A",
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "B",
           "timeField": "Timestamp"
-        }
-      ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "90th percentile of response time over time",
-      "tooltip": {
-        "shared": true,
-        "sort": 0,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
         },
         {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
-        }
-      ]
-    },
-    {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "${DS_INDEXTEST}",
-      "fill": 1,
-      "gridPos": {
-        "h": 8,
-        "w": 10,
-        "x": 0,
-        "y": 15
-      },
-      "id": 7,
-      "legend": {
-        "alignAsTable": true,
-        "avg": false,
-        "current": true,
-        "max": false,
-        "min": false,
-        "rightSide": true,
-        "show": true,
-        "total": false,
-        "values": true
-      },
-      "lines": true,
-      "linewidth": 1,
-      "links": [],
-      "nullPointMode": "null",
-      "percentage": false,
-      "pointradius": 5,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
-      "targets": [
-        {
+          "alias": "# Global Error",
           "bucketAggs": [
-            {
-              "fake": true,
-              "field": "SampleLabel.keyword",
-              "id": "3",
-              "settings": {
-                "min_doc_count": 1,
-                "order": "desc",
-                "orderBy": "_term",
-                "size": "10"
-              },
-              "type": "terms"
-            },
             {
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "1s",
+                "interval": "auto",
                 "min_doc_count": 0,
-                "trimEdges": null
+                "trimEdges": 0
               },
               "type": "date_histogram"
             }
           ],
-          "dsType": "elasticsearch",
           "metrics": [
             {
               "field": "ErrorCount",
               "id": "1",
+              "inlineScript": "_value*-1",
               "meta": {},
-              "settings": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*-1"
+                }
+              },
               "type": "sum"
             }
           ],
-          "query": "",
-          "refId": "A",
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "C",
+          "timeField": "Timestamp"
+        },
+        {
+          "alias": "# Errors {{SampleLabel.keyword}}",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "SampleLabel.keyword",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "0"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "Timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "ErrorCount",
+              "id": "1",
+              "inlineScript": "_value*-1",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*-1"
+                }
+              },
+              "type": "sum"
+            }
+          ],
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "D",
           "timeField": "Timestamp"
         }
       ],
       "thresholds": [],
       "timeFrom": null,
       "timeShift": null,
-      "title": "# of errors over time",
+      "title": "Hits and error",
       "tooltip": {
         "shared": true,
         "sort": 0,
@@ -716,7 +571,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "yaxes": [
         {
           "format": "short",
-          "label": null,
+          "label": "#",
           "logBase": 1,
           "max": null,
           "min": null,
@@ -737,20 +592,23 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_INDEXTEST}",
+      "datasource": "$datasource",
       "decimals": 1,
       "fill": 0,
       "gridPos": {
         "h": 8,
-        "w": 14,
-        "x": 10,
-        "y": 15
+        "w": 12,
+        "x": 12,
+        "y": 16
       },
       "id": 8,
+      "interval": "1s",
       "legend": {
         "alignAsTable": true,
         "avg": true,
-        "current": false,
+        "current": true,
+        "hideEmpty": true,
+        "hideZero": true,
         "max": false,
         "min": false,
         "rightSide": true,
@@ -766,12 +624,56 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "pointradius": 5,
       "points": false,
       "renderer": "flot",
-      "seriesOverrides": [],
+      "seriesOverrides": [
+        {
+          "alias": "Global Sent",
+          "fill": 1
+        },
+        {
+          "alias": "Global Received",
+          "fill": 1
+        }
+      ],
       "spaceLength": 10,
       "stack": false,
       "steppedLine": false,
       "targets": [
         {
+          "alias": "Global Sent",
+          "bucketAggs": [
+            {
+              "field": "Timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "dsType": "elasticsearch",
+          "hide": false,
+          "metrics": [
+            {
+              "field": "SentBytes",
+              "id": "1",
+              "inlineScript": "_value*-1",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*-1"
+                }
+              },
+              "type": "sum"
+            }
+          ],
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "A",
+          "timeField": "Timestamp"
+        },
+        {
+          "alias": "Sent {{SampleLabel.keyword}}",
           "bucketAggs": [
             {
               "fake": true,
@@ -781,7 +683,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
                 "min_doc_count": 1,
                 "order": "desc",
                 "orderBy": "_term",
-                "size": "10"
+                "size": "0"
               },
               "type": "terms"
             },
@@ -789,7 +691,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "1s",
+                "interval": "auto",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
@@ -801,24 +703,95 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
             {
               "field": "SentBytes",
               "id": "1",
-              "inlineScript": "_value / 1024",
+              "inlineScript": "_value*-1",
               "meta": {},
               "settings": {
                 "script": {
-                  "inline": "_value / 1024"
+                  "inline": "_value*-1"
                 }
               },
               "type": "sum"
             }
           ],
-          "refId": "A",
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "B",
+          "timeField": "Timestamp"
+        },
+        {
+          "alias": "Global Received",
+          "bucketAggs": [
+            {
+              "field": "Timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "dsType": "elasticsearch",
+          "metrics": [
+            {
+              "field": "Bytes",
+              "id": "1",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "C",
+          "timeField": "Timestamp"
+        },
+        {
+          "alias": "Received {{SampleLabel.keyword}}",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "SampleLabel.keyword",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "0"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "Timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "dsType": "elasticsearch",
+          "metrics": [
+            {
+              "field": "Bytes",
+              "id": "1",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "D",
           "timeField": "Timestamp"
         }
       ],
       "thresholds": [],
       "timeFrom": null,
       "timeShift": null,
-      "title": "Sent KB/sec per transaction",
+      "title": "Bytes Sent and Received",
       "tooltip": {
         "shared": true,
         "sort": 0,
@@ -834,7 +807,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       },
       "yaxes": [
         {
-          "format": "short",
+          "format": "bytes",
           "label": null,
           "logBase": 1,
           "max": null,
@@ -853,13 +826,13 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
     },
     {
       "columns": [],
-      "datasource": "${DS_INDEXTEST}",
+      "datasource": "$datasource",
       "fontSize": "100%",
       "gridPos": {
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 23
+        "y": 24
       },
       "id": 2,
       "links": [],
@@ -867,8 +840,8 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "scroll": true,
       "showHeader": true,
       "sort": {
-        "col": 4,
-        "desc": true
+        "col": null,
+        "desc": false
       },
       "styles": [
         {
@@ -886,11 +859,15 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
             "rgba(50, 172, 45, 0.97)"
           ],
           "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
+          "decimals": 0,
+          "link": false,
+          "linkTargetBlank": false,
+          "linkTooltip": "",
+          "linkUrl": "",
           "pattern": "SampleLabel.keyword",
           "thresholds": [],
           "type": "number",
-          "unit": "short"
+          "unit": "hex"
         },
         {
           "alias": "# of samples",
@@ -905,10 +882,10 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
           "pattern": "Count",
           "thresholds": [],
           "type": "number",
-          "unit": "none"
+          "unit": "locale"
         },
         {
-          "alias": "Average response time",
+          "alias": "Average RT.",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -923,7 +900,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
           "unit": "ms"
         },
         {
-          "alias": "# of errors",
+          "alias": "Min RT.",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -931,14 +908,14 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
             "rgba(50, 172, 45, 0.97)"
           ],
           "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "pattern": "Sum ErrorCount",
+          "decimals": 2,
+          "pattern": "Min",
           "thresholds": [],
           "type": "number",
-          "unit": "none"
+          "unit": "ms"
         },
         {
-          "alias": "Sent KB/sec",
+          "alias": "Max RT.",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -946,14 +923,14 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
             "rgba(50, 172, 45, 0.97)"
           ],
           "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 1,
-          "pattern": "Average SentBytes",
+          "decimals": 2,
+          "pattern": "Max",
           "thresholds": [],
           "type": "number",
-          "unit": "Bps"
+          "unit": "ms"
         },
         {
-          "alias": "Avg. Bytes",
+          "alias": "Average Byte Received",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -965,10 +942,10 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
           "pattern": "Average Bytes",
           "thresholds": [],
           "type": "number",
-          "unit": "decbytes"
+          "unit": "bytes"
         },
         {
-          "alias": "Sent bytes per second",
+          "alias": "Average Byte Sent",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -977,10 +954,25 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
           ],
           "dateFormat": "YYYY-MM-DD HH:mm:ss",
           "decimals": 2,
-          "pattern": "Sum SentBytes",
+          "pattern": "Average SentBytes",
           "thresholds": [],
           "type": "number",
-          "unit": "KBs"
+          "unit": "bytes"
+        },
+        {
+          "alias": "# Error",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "decimals": 0,
+          "pattern": "Sum",
+          "thresholds": [],
+          "type": "number",
+          "unit": "short"
         }
       ],
       "targets": [
@@ -992,7 +984,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
               "id": "6",
               "settings": {
                 "min_doc_count": 1,
-                "order": "desc",
+                "order": "asc",
                 "orderBy": "_term",
                 "size": "0"
               },
@@ -1000,49 +992,57 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
             }
           ],
           "dsType": "elasticsearch",
+          "hide": false,
           "metrics": [
             {
               "field": "select field",
-              "id": "1",
+              "id": "8",
               "type": "count"
             },
             {
-              "field": "ResponseTime",
-              "id": "3",
-              "meta": {},
-              "settings": {},
-              "type": "avg"
-            },
-            {
               "field": "ErrorCount",
-              "id": "4",
-              "inlineScript": null,
+              "id": "9",
               "meta": {},
               "settings": {},
               "type": "sum"
             },
             {
+              "field": "ResponseTime",
+              "id": "10",
+              "meta": {},
+              "settings": {},
+              "type": "min"
+            },
+            {
+              "field": "ResponseTime",
+              "id": "11",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "field": "ResponseTime",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
               "field": "Bytes",
-              "id": "7",
-              "inlineScript": null,
+              "id": "17",
               "meta": {},
               "settings": {},
               "type": "avg"
             },
             {
               "field": "SentBytes",
-              "id": "8",
-              "inlineScript": "_value * 0.00001",
+              "id": "18",
               "meta": {},
-              "settings": {
-                "script": {
-                  "inline": "_value * 0.00001"
-                }
-              },
-              "type": "sum"
+              "settings": {},
+              "type": "avg"
             }
           ],
-          "query": "",
+          "query": "SampleLabel.keyword:$filters",
           "refId": "A",
           "timeField": "Timestamp"
         }
@@ -1051,18 +1051,173 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
       "transform": "table",
       "transparent": false,
       "type": "table"
+    },
+    {
+      "columns": [
+        {
+          "text": "Timestamp",
+          "value": "Timestamp"
+        },
+        {
+          "text": "SampleLabel",
+          "value": "SampleLabel"
+        },
+        {
+          "text": "ResponseCode",
+          "value": "ResponseCode"
+        },
+        {
+          "text": "ResponseBody",
+          "value": "ResponseBody"
+        }
+      ],
+      "datasource": "$datasource",
+      "fontSize": "90%",
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 32
+      },
+      "id": 10,
+      "links": [],
+      "pageSize": 75,
+      "scroll": true,
+      "showHeader": true,
+      "sort": {
+        "col": 0,
+        "desc": true
+      },
+      "styles": [
+        {
+          "alias": "Time",
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "pattern": "Time",
+          "type": "date"
+        },
+        {
+          "alias": "Time of error",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "decimals": 2,
+          "pattern": "Timestamp",
+          "thresholds": [],
+          "type": "number",
+          "unit": "short"
+        },
+        {
+          "alias": "Sample",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "decimals": 2,
+          "pattern": "SampleLabel",
+          "thresholds": [],
+          "type": "number",
+          "unit": "short"
+        },
+        {
+          "alias": "Response Body",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "decimals": 2,
+          "pattern": "ResponseBody",
+          "thresholds": [],
+          "type": "number",
+          "unit": "short"
+        },
+        {
+          "alias": "Status",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "decimals": 2,
+          "pattern": "ResponseCode",
+          "thresholds": [],
+          "type": "number",
+          "unit": "short"
+        },
+        {
+          "alias": "",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "decimals": 2,
+          "pattern": "/.*/",
+          "thresholds": [],
+          "type": "number",
+          "unit": "short"
+        }
+      ],
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 500
+              },
+              "type": "raw_document"
+            }
+          ],
+          "query": "SampleLabel.keyword:$filters && ErrorCount:1",
+          "refId": "A",
+          "timeField": "Timestamp"
+        }
+      ],
+      "title": "Error Panel",
+      "transform": "json",
+      "type": "table"
     }
   ],
-  "refresh": false,
+  "refresh": "10s",
   "schemaVersion": 16,
   "style": "dark",
   "tags": [],
   "templating": {
     "list": [
       {
+        "current": {
+          "text": "mcp_test",
+          "value": "mcp_test"
+        },
+        "hide": 0,
+        "label": null,
+        "name": "datasource",
+        "options": [],
+        "query": "elasticsearch",
+        "refresh": 1,
+        "regex": "",
+        "type": "datasource"
+      },
+      {
         "allValue": null,
         "current": {},
-        "datasource": "${DS_INDEXTEST}",
+        "datasource": "$datasource",
         "hide": 0,
         "includeAll": true,
         "label": null,
@@ -1082,7 +1237,7 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
     ]
   },
   "time": {
-    "from": "now-3h",
+    "from": "2018-04-26T13:55:00.000Z",
     "to": "now"
   },
   "timepicker": {
@@ -1113,6 +1268,6 @@ Simply replace "IndexTest" by the name of your index. Also replace "DS_INDEXTEST
   "timezone": "browser",
   "title": "JMeter Generic Dashboard",
   "uid": "APfxHSzmk",
-  "version": 5
+  "version": 42
 }
 ```
