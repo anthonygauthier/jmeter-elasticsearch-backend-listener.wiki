@@ -3,19 +3,32 @@ JMeter ElasticSearch Backend Listener is a JMeter plugin enabling you to send te
 
 ### Features
 
-* The plugin uses the ElasticSearch low-level REST client meaning that it works with any version of ElasticSearch.
-* The plugin makes use of ElasticSearch's ability to make bulk requests. 
-By doing this, we limit the amount of HTTP calls made to the ES engine, therefore minimally impacting the performance tests.
-* Only send the samples you want by using Filters! Simply type them as follows in the appropriate field : ``filter1;filter2;filter3`` or ``sampleLabel_must_contain_this``. *Leave it empty if you don't want any filter!
-* Detail levels, AKA "modes": You can use either "info", "debug", or "quiet" to modify the level of details you're sending to your ElasticSearch engine.
-* You can use either Kibana or Grafana to vizualize your results!
+* ElasticSearch low-level REST client
+  * Using the low-level client makes the plugin compatible with any ElasticSearch version
+* Bulk requests
+  * By making bulk requests, there are practically no impacts on the performance of the tests themselves. 
+* Filters
+  * Only send the samples you want by using Filters! Simply type them as follows in the appropriate field : ``filter1;filter2;filter3`` or ``sampleLabel_must_contain_this``.
+* Verbose, semi-verbose, error only, and quiet mode
+  * __debug__ : Send request/response information of all samplers (headers, body, etc.)
+  * __info__ : Sends all samplers to the ElasticSearch engine, but only sends the headers, body info for the failed samplers.
+  * __quiet__ : Only sends the response time, bytes, and other metrics
+  * __error__ : Only sends the failing samplers to the ElasticSearch engine (Along with their headers and body information).
+* Use either Kibana or Grafana to vizualize your results!
+  * [Click here to get a sample Grafana dashboard!](https://github.com/delirius325/jmeter-elasticsearch-backend-listener/wiki/JMeter-Generic-Dashboard) - All you need to do is import it into Grafana and change de data source!
+* Continuous Integration support - [Build comparison!](https://github.com/delirius325/jmeter-elasticsearch-backend-listener/wiki/Continuous-Integration---Build-Comparison)
+* Send custom metrics/values to your ElasticSearch! Simply add a new field in the backend listener's configuration. For example:
+
+Name | Value
+--- | ---
+someKeyName | someValueToShow
 
 ### Maven
 ```xml
 <dependency>
   <groupId>io.github.delirius325</groupId>
   <artifactId>jmeter.backendlistener.elasticsearch</artifactId>
-  <version>2.2.2</version>
+  <version>2.3.3</version>
 </dependency>
 ```
 
