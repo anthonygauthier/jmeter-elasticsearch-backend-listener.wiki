@@ -20,3 +20,7 @@ The plugin will look for headers starting with ```es-```. If the header's name s
 
 See here for an example:
 ![Header configuration](https://image.ibb.co/mivaZp/Screen_Shot_2018_09_11_at_3_10_22_PM.png)
+
+You would then see the following in your index:
+```test-variable: hola```
+```variable-test: aloh```
