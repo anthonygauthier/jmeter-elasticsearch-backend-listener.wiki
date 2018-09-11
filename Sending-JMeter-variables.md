@@ -19,3 +19,4 @@ Same thing as the CSV, but just declare your variables in the Test Plan element 
 The plugin will look for headers starting with ```es-```. If the header's name starts with that value, it will use the rest of the header's name as the key and will use the value after the colon as the value! As simple as that!
 
 See here for an example:
+![Header configuration](https://image.ibb.co/mivaZp/Screen_Shot_2018_09_11_at_3_10_22_PM.png)
