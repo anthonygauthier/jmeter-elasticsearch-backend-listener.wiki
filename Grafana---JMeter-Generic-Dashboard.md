@@ -1,26 +1,5 @@
 ```json
 {
-  "__inputs": [],
-  "__requires": [
-    {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "5.0.1"
-    },
-    {
-      "type": "panel",
-      "id": "graph",
-      "name": "Graph",
-      "version": "5.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "table",
-      "name": "Table",
-      "version": "5.0.0"
-    }
-  ],
   "annotations": {
     "list": [
       {
@@ -29,9 +8,7 @@
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
-        "limit": 100,
         "name": "Annotations & Alerts",
-        "showIn": 0,
         "type": "dashboard"
       }
     ]
@@ -39,10 +16,330 @@
   "editable": true,
   "gnetId": null,
   "graphTooltip": 0,
-  "id": null,
-  "iteration": 1524850061223,
+  "id": 20,
+  "iteration": 1568025970034,
   "links": [],
   "panels": [
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": [
+        "#299c46",
+        "rgba(237, 129, 40, 0.89)",
+        "#d44a3a"
+      ],
+      "datasource": "$datasource",
+      "format": "percentunit",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 12,
+      "interval": null,
+      "links": [
+        {
+          "dashUri": "db/errors-generics",
+          "dashboard": "Errors Generics",
+          "title": "Errors Generics",
+          "type": "dashboard"
+        }
+      ],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "#0a437c",
+        "full": true,
+        "lineColor": "#447ebc",
+        "show": true
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "Timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "ErrorCount",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "A",
+          "timeField": "Timestamp"
+        }
+      ],
+      "thresholds": "0.02,0.1",
+      "title": "Global Error Rate",
+      "type": "singlestat",
+      "valueFontSize": "110%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "avg"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": false,
+      "colors": [
+        "#299c46",
+        "rgba(237, 129, 40, 0.89)",
+        "#d44a3a"
+      ],
+      "datasource": "$datasource",
+      "decimals": 2,
+      "format": "none",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 16,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": true,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "Timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "10s",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "SampleCount",
+              "id": "1",
+              "inlineScript": "_value/10",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value/10"
+                }
+              },
+              "type": "sum"
+            }
+          ],
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "A",
+          "timeField": "Timestamp"
+        }
+      ],
+      "thresholds": "",
+      "title": "Global Throughput",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "avg"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": false,
+      "colors": [
+        "#299c46",
+        "rgba(237, 129, 40, 0.89)",
+        "#d44a3a"
+      ],
+      "datasource": "$datasource",
+      "format": "none",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "id": 14,
+      "interval": null,
+      "links": [
+        {
+          "dashUri": "db/errors-generics",
+          "dashboard": "Errors Generics",
+          "title": "Errors Generics",
+          "type": "dashboard"
+        }
+      ],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": false
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "Timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "ErrorCount",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "SampleLabel.keyword:$filters",
+          "refId": "A",
+          "timeField": "Timestamp"
+        }
+      ],
+      "thresholds": "",
+      "title": "# errors",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
     {
       "aliasColors": {},
       "bars": false,
@@ -54,18 +351,19 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 0
+        "y": 7
       },
       "id": 5,
-      "interval": "1s",
       "legend": {
-        "avg": false,
-        "current": false,
+        "alignAsTable": true,
+        "avg": true,
+        "current": true,
         "max": false,
         "min": false,
+        "rightSide": true,
         "show": true,
         "total": false,
-        "values": false
+        "values": true
       },
       "lines": true,
       "linewidth": 1,
@@ -110,12 +408,12 @@
               "type": "avg"
             }
           ],
-          "query": "SampleLabel.keyword:$filters",
+          "query": "SampleLabel.keyword:$filters && ErrorCount:$error",
           "refId": "A",
           "timeField": "Timestamp"
         },
         {
-          "alias": "{{metric}}",
+          "alias": "",
           "bucketAggs": [
             {
               "field": "Timestamp",
@@ -140,17 +438,30 @@
               "field": "ResponseTime",
               "id": "3",
               "meta": {},
+              "settings": {
+                "percents": [
+                  "75",
+                  "90"
+                ]
+              },
+              "type": "percentiles"
+            },
+            {
+              "field": "ResponseTime",
+              "id": "4",
+              "meta": {},
               "settings": {},
               "type": "max"
             }
           ],
-          "query": "SampleLabel.keyword:$filters",
+          "query": "SampleLabel.keyword:$filters && ErrorCount:$error",
           "refId": "B",
           "timeField": "Timestamp"
         }
       ],
       "thresholds": [],
       "timeFrom": null,
+      "timeRegions": [],
       "timeShift": null,
       "title": "# threads vs response time",
       "tooltip": {
@@ -183,7 +494,11 @@
           "min": null,
           "show": true
         }
-      ]
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
     },
     {
       "aliasColors": {},
@@ -197,10 +512,9 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 8
+        "y": 15
       },
       "id": 1,
-      "interval": "1s",
       "legend": {
         "alignAsTable": true,
         "avg": true,
@@ -211,8 +525,6 @@
         "min": false,
         "rightSide": true,
         "show": true,
-        "sort": "avg",
-        "sortDesc": true,
         "total": false,
         "values": true
       },
@@ -304,13 +616,14 @@
               "type": "percentiles"
             }
           ],
-          "query": "SampleLabel.keyword:$filters",
+          "query": "SampleLabel.keyword:$filters && ErrorCount:$error",
           "refId": "A",
           "timeField": "Timestamp"
         }
       ],
       "thresholds": [],
       "timeFrom": null,
+      "timeRegions": [],
       "timeShift": null,
       "title": "Response time",
       "tooltip": {
@@ -318,7 +631,6 @@
         "sort": 0,
         "value_type": "individual"
       },
-      "transparent": false,
       "type": "graph",
       "xaxis": {
         "buckets": null,
@@ -344,7 +656,11 @@
           "min": null,
           "show": true
         }
-      ]
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
     },
     {
       "aliasColors": {},
@@ -355,12 +671,12 @@
       "fill": 0,
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 16
+        "y": 23
       },
       "id": 3,
-      "interval": "1s",
+      "interval": "2s",
       "legend": {
         "alignAsTable": true,
         "avg": true,
@@ -371,8 +687,6 @@
         "min": false,
         "rightSide": true,
         "show": true,
-        "sort": "avg",
-        "sortDesc": false,
         "total": false,
         "values": true
       },
@@ -417,7 +731,7 @@
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "auto",
+                "interval": "10s",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
@@ -425,11 +739,19 @@
             }
           ],
           "dsType": "elasticsearch",
+          "hide": false,
           "metrics": [
             {
-              "field": "select field",
-              "id": "1",
-              "type": "count"
+              "field": "SampleCount",
+              "id": "4",
+              "inlineScript": "_value/10",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value/10"
+                }
+              },
+              "type": "sum"
             }
           ],
           "query": "SampleLabel.keyword:$filters",
@@ -455,7 +777,7 @@
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "auto",
+                "interval": "10s",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
@@ -463,11 +785,19 @@
             }
           ],
           "dsType": "elasticsearch",
+          "hide": false,
           "metrics": [
             {
-              "field": "select field",
+              "field": "SampleCount",
               "id": "1",
-              "type": "count"
+              "inlineScript": "_value/10",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value/10"
+                }
+              },
+              "type": "sum"
             }
           ],
           "query": "SampleLabel.keyword:$filters",
@@ -481,22 +811,23 @@
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "auto",
+                "interval": "10s",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
               "type": "date_histogram"
             }
           ],
+          "hide": false,
           "metrics": [
             {
               "field": "ErrorCount",
               "id": "1",
-              "inlineScript": "_value*-1",
+              "inlineScript": "_value/10*-1",
               "meta": {},
               "settings": {
                 "script": {
-                  "inline": "_value*-1"
+                  "inline": "_value/10*-1"
                 }
               },
               "type": "sum"
@@ -525,22 +856,23 @@
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "auto",
+                "interval": "10s",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
               "type": "date_histogram"
             }
           ],
+          "hide": false,
           "metrics": [
             {
               "field": "ErrorCount",
               "id": "1",
-              "inlineScript": "_value*-1",
+              "inlineScript": "_value/10*-1",
               "meta": {},
               "settings": {
                 "script": {
-                  "inline": "_value*-1"
+                  "inline": "_value/10*-1"
                 }
               },
               "type": "sum"
@@ -553,6 +885,7 @@
       ],
       "thresholds": [],
       "timeFrom": null,
+      "timeRegions": [],
       "timeShift": null,
       "title": "Hits and error",
       "tooltip": {
@@ -585,7 +918,11 @@
           "min": null,
           "show": true
         }
-      ]
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
     },
     {
       "aliasColors": {},
@@ -596,13 +933,12 @@
       "decimals": 1,
       "fill": 0,
       "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 16
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 31
       },
       "id": 8,
-      "interval": "1s",
       "legend": {
         "alignAsTable": true,
         "avg": true,
@@ -645,7 +981,7 @@
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "auto",
+                "interval": "10s",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
@@ -658,17 +994,17 @@
             {
               "field": "SentBytes",
               "id": "1",
-              "inlineScript": "_value*-1",
+              "inlineScript": "_value/10*-1",
               "meta": {},
               "settings": {
                 "script": {
-                  "inline": "_value*-1"
+                  "inline": "_value/10*-1"
                 }
               },
               "type": "sum"
             }
           ],
-          "query": "SampleLabel.keyword:$filters",
+          "query": "SampleLabel.keyword:$filters && ErrorCount:$error",
           "refId": "A",
           "timeField": "Timestamp"
         },
@@ -691,7 +1027,7 @@
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "auto",
+                "interval": "10s",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
@@ -703,17 +1039,17 @@
             {
               "field": "SentBytes",
               "id": "1",
-              "inlineScript": "_value*-1",
+              "inlineScript": "_value*-1/10",
               "meta": {},
               "settings": {
                 "script": {
-                  "inline": "_value*-1"
+                  "inline": "_value*-1/10"
                 }
               },
               "type": "sum"
             }
           ],
-          "query": "SampleLabel.keyword:$filters",
+          "query": "SampleLabel.keyword:$filters && ErrorCount:$error",
           "refId": "B",
           "timeField": "Timestamp"
         },
@@ -724,7 +1060,7 @@
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "auto",
+                "interval": "10s",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
@@ -736,13 +1072,17 @@
             {
               "field": "Bytes",
               "id": "1",
-              "inlineScript": null,
+              "inlineScript": "_value/10",
               "meta": {},
-              "settings": {},
+              "settings": {
+                "script": {
+                  "inline": "_value/10"
+                }
+              },
               "type": "sum"
             }
           ],
-          "query": "SampleLabel.keyword:$filters",
+          "query": "SampleLabel.keyword:$filters && ErrorCount:$error",
           "refId": "C",
           "timeField": "Timestamp"
         },
@@ -765,7 +1105,7 @@
               "field": "Timestamp",
               "id": "2",
               "settings": {
-                "interval": "auto",
+                "interval": "10s",
                 "min_doc_count": 0,
                 "trimEdges": 0
               },
@@ -777,19 +1117,24 @@
             {
               "field": "Bytes",
               "id": "1",
-              "inlineScript": null,
+              "inlineScript": "_value/10",
               "meta": {},
-              "settings": {},
+              "settings": {
+                "script": {
+                  "inline": "_value/10"
+                }
+              },
               "type": "sum"
             }
           ],
-          "query": "SampleLabel.keyword:$filters",
+          "query": "SampleLabel.keyword:$filters && ErrorCount:$error",
           "refId": "D",
           "timeField": "Timestamp"
         }
       ],
       "thresholds": [],
       "timeFrom": null,
+      "timeRegions": [],
       "timeShift": null,
       "title": "Bytes Sent and Received",
       "tooltip": {
@@ -822,7 +1167,11 @@
           "min": null,
           "show": true
         }
-      ]
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
     },
     {
       "columns": [],
@@ -832,7 +1181,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 24
+        "y": 37
       },
       "id": 2,
       "links": [],
@@ -870,7 +1219,7 @@
           "unit": "hex"
         },
         {
-          "alias": "# of samples",
+          "alias": "# ",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -885,7 +1234,7 @@
           "unit": "locale"
         },
         {
-          "alias": "Average RT.",
+          "alias": "Average",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -900,7 +1249,7 @@
           "unit": "ms"
         },
         {
-          "alias": "Min RT.",
+          "alias": "",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -915,7 +1264,7 @@
           "unit": "ms"
         },
         {
-          "alias": "Max RT.",
+          "alias": "",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -960,7 +1309,7 @@
           "unit": "bytes"
         },
         {
-          "alias": "# Error",
+          "alias": "# errors",
           "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
@@ -973,6 +1322,69 @@
           "thresholds": [],
           "type": "number",
           "unit": "short"
+        },
+        {
+          "alias": "Latency",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "decimals": 2,
+          "pattern": "Average Latency",
+          "thresholds": [],
+          "type": "number",
+          "unit": "ms"
+        },
+        {
+          "alias": "90%",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "decimals": 2,
+          "mappingType": 1,
+          "pattern": "p90.0 ResponseTime",
+          "thresholds": [],
+          "type": "number",
+          "unit": "ms"
+        },
+        {
+          "alias": "95%",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "decimals": 2,
+          "mappingType": 1,
+          "pattern": "p95.0 ResponseTime",
+          "thresholds": [],
+          "type": "number",
+          "unit": "ms"
+        },
+        {
+          "alias": "99%",
+          "colorMode": null,
+          "colors": [
+            "rgba(245, 54, 54, 0.9)",
+            "rgba(237, 129, 40, 0.89)",
+            "rgba(50, 172, 45, 0.97)"
+          ],
+          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+          "decimals": 2,
+          "mappingType": 1,
+          "pattern": "p99.0 ResponseTime",
+          "thresholds": [],
+          "type": "number",
+          "unit": "ms"
         }
       ],
       "targets": [
@@ -984,7 +1396,7 @@
               "id": "6",
               "settings": {
                 "min_doc_count": 1,
-                "order": "asc",
+                "order": "desc",
                 "orderBy": "_term",
                 "size": "0"
               },
@@ -1000,56 +1412,75 @@
               "type": "count"
             },
             {
-              "field": "ErrorCount",
-              "id": "9",
-              "meta": {},
-              "settings": {},
-              "type": "sum"
-            },
-            {
               "field": "ResponseTime",
-              "id": "10",
+              "id": "9",
               "meta": {},
               "settings": {},
               "type": "min"
             },
             {
               "field": "ResponseTime",
-              "id": "11",
+              "id": "10",
               "meta": {},
               "settings": {},
               "type": "avg"
             },
             {
               "field": "ResponseTime",
-              "id": "12",
+              "id": "11",
               "meta": {},
               "settings": {},
               "type": "max"
             },
             {
               "field": "Bytes",
-              "id": "17",
+              "id": "12",
               "meta": {},
               "settings": {},
               "type": "avg"
             },
             {
               "field": "SentBytes",
-              "id": "18",
+              "id": "13",
               "meta": {},
               "settings": {},
               "type": "avg"
+            },
+            {
+              "field": "ErrorCount",
+              "id": "14",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "Latency",
+              "id": "15",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "field": "ResponseTime",
+              "id": "16",
+              "meta": {},
+              "settings": {
+                "percents": [
+                  "90",
+                  "95",
+                  "99"
+                ]
+              },
+              "type": "percentiles"
             }
           ],
-          "query": "SampleLabel.keyword:$filters",
+          "query": "SampleLabel.keyword:$filters && ErrorCount:$error",
           "refId": "A",
           "timeField": "Timestamp"
         }
       ],
       "title": "Synthesis Report",
       "transform": "table",
-      "transparent": false,
       "type": "table"
     },
     {
@@ -1072,21 +1503,31 @@
         }
       ],
       "datasource": "$datasource",
-      "fontSize": "90%",
+      "fontSize": "100%",
       "gridPos": {
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 32
+        "y": 45
       },
       "id": 10,
-      "links": [],
-      "pageSize": 75,
+      "links": [
+        {
+          "dashUri": "db/errors-generics",
+          "dashboard": "Errors Generics",
+          "includeVars": true,
+          "keepTime": true,
+          "targetBlank": true,
+          "title": "Errors Generics",
+          "type": "dashboard"
+        }
+      ],
+      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
-        "col": 0,
-        "desc": true
+        "col": 2,
+        "desc": false
       },
       "styles": [
         {
@@ -1096,66 +1537,6 @@
           "type": "date"
         },
         {
-          "alias": "Time of error",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "pattern": "Timestamp",
-          "thresholds": [],
-          "type": "number",
-          "unit": "short"
-        },
-        {
-          "alias": "Sample",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "pattern": "SampleLabel",
-          "thresholds": [],
-          "type": "number",
-          "unit": "short"
-        },
-        {
-          "alias": "Response Body",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "pattern": "ResponseBody",
-          "thresholds": [],
-          "type": "number",
-          "unit": "short"
-        },
-        {
-          "alias": "Status",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "pattern": "ResponseCode",
-          "thresholds": [],
-          "type": "number",
-          "unit": "short"
-        },
-        {
           "alias": "",
           "colorMode": null,
           "colors": [
@@ -1163,7 +1544,7 @@
             "rgba(237, 129, 40, 0.89)",
             "rgba(50, 172, 45, 0.97)"
           ],
-          "decimals": 2,
+          "decimals": 0,
           "pattern": "/.*/",
           "thresholds": [],
           "type": "number",
@@ -1189,35 +1570,44 @@
           "timeField": "Timestamp"
         }
       ],
-      "title": "Error Panel",
+      "title": "Errors",
       "transform": "json",
       "type": "table"
     }
   ],
-  "refresh": "10s",
-  "schemaVersion": 16,
+  "refresh": false,
+  "schemaVersion": 18,
   "style": "dark",
   "tags": [],
   "templating": {
     "list": [
       {
         "current": {
-          "text": "mcp_test",
-          "value": "mcp_test"
+          "text": "sbipv2-cpr",
+          "value": "sbipv2-cpr"
         },
         "hide": 0,
+        "includeAll": false,
         "label": null,
+        "multi": false,
         "name": "datasource",
         "options": [],
         "query": "elasticsearch",
         "refresh": 1,
         "regex": "",
+        "skipUrlSync": false,
         "type": "datasource"
       },
       {
         "allValue": null,
-        "current": {},
+        "current": {
+          "text": "All",
+          "value": [
+            "$__all"
+          ]
+        },
         "datasource": "$datasource",
+        "definition": "",
         "hide": 0,
         "includeAll": true,
         "label": null,
@@ -1227,7 +1617,33 @@
         "query": "{\"find\": \"terms\", \"field\": \"SampleLabel.keyword\", \"query\": \"\"}",
         "refresh": 2,
         "regex": "",
+        "skipUrlSync": false,
         "sort": 1,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": null,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "$datasource",
+        "definition": "",
+        "hide": 0,
+        "includeAll": true,
+        "label": null,
+        "multi": true,
+        "name": "error",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"ErrorCount\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
         "tagValuesQuery": "",
         "tags": [],
         "tagsQuery": "",
@@ -1237,7 +1653,7 @@
     ]
   },
   "time": {
-    "from": "2018-04-26T13:55:00.000Z",
+    "from": "now-5m",
     "to": "now"
   },
   "timepicker": {
@@ -1268,6 +1684,6 @@
   "timezone": "browser",
   "title": "JMeter Generic Dashboard",
   "uid": "APfxHSzmk",
-  "version": 42
+  "version": 35
 }
 ```
